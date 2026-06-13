@@ -1,0 +1,9 @@
+<?php if ($formModel->client): ?>
+    <div style="margin-top: 6px;">
+        <strong><?= e($formModel->client->telefon) ?></strong>
+    </div>
+<?php else: ?>
+    <div style="margin-top: 6px; color: #999;">
+        Sense telèfon
+    </div>
+<?php endif ?>

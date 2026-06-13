@@ -24,7 +24,7 @@ fields:
         type: text
         comment: 'Introdueix el telefon del client'
     encarregs:
-        label: Encàrregs del client
+        label: 'Encàrregs del client'
         type: partial
         path: ~/plugins/furroy/clients/controllers/clients/_encarregs.htm
         context: update

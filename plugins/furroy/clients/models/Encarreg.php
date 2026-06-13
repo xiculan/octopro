@@ -9,30 +9,45 @@ class Encarreg extends Model
 
     public $table = 'furroy_clients_encarregs';
 
-    // Reglas de validación
     public $rules = [];
 
-    // Relación con clientes
     public $belongsTo = [
         'client' => ['Furroy\Clients\Models\Client', 'foreignKey' => 'id_client']
     ];
-    
-    // Dropdown con nombre de clientes, guardando el ID
+
+    public $data_auto = false;
+
     public function getClientIdOptions()
     {
         return \Furroy\Clients\Models\Client::pluck('nom', 'id');
     }
-    /**
-     * Campo virtual no guardado en base de datos para el checkbox
-     */
-    public $data_auto = false; // Por defecto desmarcado
+
+    public function afterFetch()
+    {
+        if ($this->id_client) {
+            $this->client = \Furroy\Clients\Models\Client::find($this->id_client);
+        }
+    }
+
+    public function beforeRender()
+    {
+        if ($this->id_client) {
+            $this->client = \Furroy\Clients\Models\Client::find($this->id_client);
+        }
+    }
 
     public function beforeSave()
     {
+        // 🔥 aquí matamos el problema
+        if (isset($this->client_id)) {
+            unset($this->client_id);
+        }
+
         if ($this->data_auto) {
             $this->data = Carbon::now('Europe/Madrid');
         }
     }
+
     public function beforeValidate()
     {
         if ($this->id_client) {

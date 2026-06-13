@@ -2,7 +2,7 @@ plugin:
     name: 'furroy.clients::lang.plugin.name'
     description: 'furroy.clients::lang.plugin.description'
     author: Furroy
-    icon: oc-icon-adjust
+    icon: oc-icon-users
     homepage: ''
 permissions:
     furroy.clients.access_clients:

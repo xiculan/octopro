@@ -72,3 +72,9 @@ v1.0.24:
 v1.0.25:
     - 'Updated table furroy_clients_encarregs'
     - builder_table_update_furroy_clients_encarregs_19.php
+v1.0.26:
+    - 'Updated table furroy_clients_encarregs'
+    - builder_table_update_furroy_clients_encarregs_20.php
+v1.0.27:
+    - 'Updated table furroy_clients_encarregs'
+    - builder_table_update_furroy_clients_encarregs_21.php

@@ -71,10 +71,29 @@ class Encarregs extends Controller
             'client' => $client
         ]);
     }
+    public function sendmail($recordId)
+    {
+        $encarreg = \Furroy\Clients\Models\Encarreg::find($recordId);
+    
+        if (!$encarreg || !$encarreg->client || !$encarreg->client->email) {
+            Flash::error('Aquest encàrrec no té un client amb correu.');
+            return Redirect::back();
+        }
+    
+        $email = $encarreg->client->email;
+    
+        \Mail::send('furroy.clients::mail.encarreg', ['encarreg' => $encarreg], function($message) use ($email) {
+            $message->to($email);
+            $message->subject('El teu encàrrec ja està llest');
+        });
+    
+        Flash::success('Correu enviat correctament a ' . $email);
+        return Redirect::back();
+    }
 
     /**
      * Envía el correo al cliente
-     */
+     
     public function onSendMail()
     {
         \Log::info('Datos recibidos:', post());
@@ -159,5 +178,5 @@ class Encarregs extends Controller
             ]);
             Flash::error('Error al enviar correo: ' . $e->getMessage());
         }
-    }
+    }*/
 }

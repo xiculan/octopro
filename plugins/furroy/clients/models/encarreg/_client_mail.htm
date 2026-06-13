@@ -1,0 +1,9 @@
+<?php if ($formModel->client): ?>
+    <div style="margin-top: 6px;">
+        <strong><?= e($formModel->client->email) ?></strong>
+    </div>
+<?php else: ?>
+    <div style="margin-top: 6px; color: #999;">
+        Sense correu
+    </div>
+<?php endif ?>

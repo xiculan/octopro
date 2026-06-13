@@ -1,0 +1,6 @@
+plugin:
+    name: 'furroy.telefons::lang.plugin.name'
+    description: 'furroy.telefons::lang.plugin.description'
+    author: Furroy
+    icon: oc-icon-phone
+    homepage: ''

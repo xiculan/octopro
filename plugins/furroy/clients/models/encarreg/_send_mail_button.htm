@@ -1,0 +1,13 @@
+<?php if ($formModel->client && $formModel->client->email): ?>
+    <a
+        href="<?= Backend::url('furroy/clients/encarregs/sendmail/' . $formModel->id) ?>"
+        class="btn btn-primary"
+        style="margin-top:10px;"
+    >
+        Enviar correu al client
+    </a>
+<?php else: ?>
+    <p style="color:#999; margin-top:10px;">
+        Aquest client no té correu electrònic.
+    </p>
+<?php endif ?>

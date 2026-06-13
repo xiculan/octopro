@@ -5,21 +5,55 @@ fields:
         showSearch: true
         span: auto
         type: dropdown
+    client_phone:
+        label: Telèfon
+        type: partial
+        path: $/furroy/clients/models/encarreg/_client_phone.htm
+        span: right
+        dependsOn:
+            - id_client
+    client_mail:
+        label: Correu
+        type: partial
+        path: $/furroy/clients/models/encarreg/_client_mail.htm
+        span: right
+        dependsOn:
+            - id_client
     titol:
         label: Títol
         span: auto
         type: text
-    descripcio:
-        label: Descripció
-        span: auto
-        required: 0
-        type: textarea
-        size: small
     data:
         label: Data
         mode: datetime
         span: auto
         type: datepicker
+    descripcio:
+        label: Descripció
+        size: small
+        span: auto
+        required: 0
+        type: textarea
+    estat_avisat:
+        label: 'Avís al client'
+        options:
+            Trucat: Trucat
+            'Mail Enviat': 'Mail Enviat'
+        span: auto
+        context:
+            - update
+            - preview
+        type: radio
+    situacio_encarreg:
+        label: 'Situació del client'
+        options:
+            'No contesta': 'No contesta'
+            'Client informat, ja dirà': 'Client informat, ja dirà'
+        span: auto
+        context:
+            - update
+            - preview
+        type: radio
     data_auto:
         label: 'Usar data actual'
         span: auto
@@ -27,6 +61,13 @@ fields:
             - create
             - preview
         type: checkbox
+    estat_encarreg:
+        label: "Estat de l'Encarreg"
+        options:
+            Pagat: Pagat
+            'Falta pagar': 'Falta pagar'
+        span: auto
+        type: radio
     fet:
         label: FET
         span: auto
@@ -35,14 +76,3 @@ fields:
             - preview
         type: checkbox
         comment: "Marca aquesta casella si s'ha completat l'encàrreg"
-    estat_encarreg:
-        label: "Estat de l'Encarreg"
-        options:
-            'EFP - Encarregat falta pagar': 'Encarregat falta pagar'
-            'PDT - Pagat demanar tiquet': 'Pagat demanar tiquet'
-            'TNC - Trucat no contesta': 'Trucat no contesta'
-            'FNC - Finalitzat no cobrat': 'Finalitzat no cobrat'
-            'FCP - Finalitzat cobrat': 'Finalitzat cobrat prova 2 ferre'
-
-        span: auto
-        type: radio

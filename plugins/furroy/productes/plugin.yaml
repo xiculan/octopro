@@ -2,7 +2,7 @@ plugin:
     name: 'furroy.productes::lang.plugin.name'
     description: 'furroy.productes::lang.plugin.description'
     author: Furroy
-    icon: oc-icon-adjust
+    icon: oc-icon-shopping-cart
     homepage: ''
 permissions:
     furroy.productes.access_productes:

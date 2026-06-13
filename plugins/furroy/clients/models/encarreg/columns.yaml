@@ -14,7 +14,7 @@ columns:
         type: text
         searchable: true
     descripcio:
-        label: descripció
+        label: 'descripció / info'
         type: text
         searchable: true
     data:
@@ -26,5 +26,11 @@ columns:
         label: FET
         type: switch
     estat_encarreg:
-        label: 'estat encàrreg'
+        label: estat
+        type: text
+    estat_avisat:
+        label: avís
+        type: text
+    situacio_encarreg:
+        label: situació
         type: text
